@@ -2193,6 +2193,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     if (g.ev.hud) g.ev.hud();
   }
   g.endIntro = function () {
+    if (g.state !== 'intro') return;
     g.state = 'run';
     if (g.bossRef) g.bossRef.mode = 'wait', g.bossRef.modeT = 1.2;
     if (g.ev.hud) g.ev.hud();
@@ -3202,6 +3203,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   g.gameOver = function (why) {
     if (g.state === 'over') return;
     g.state = 'over';
+    if (SC.ui && SC.ui.cancelBossIntro) SC.ui.cancelBossIntro();
     const s = g.save;
     const reached = g.stageIdx + 1;
     s.stats.bestStage = Math.max(s.stats.bestStage | 0, reached);
@@ -3315,6 +3317,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   };
   function clearBanners() { bannerQ.length = 0; $('banners').innerHTML = ''; $('toasts').innerHTML = ''; bannerBusy = false; }
   U.clearBanners = clearBanners;
+  U.cancelBossIntro = function () { clearTimeout(U._biT); };
 
   function nextBanner() {
     const b = bannerQ.shift();
@@ -3528,6 +3531,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     setScreenHud(false);
     clearTimeout(U._biT);
     U._biT = setTimeout(() => {
+      if (SC.game.state !== 'intro') return;
       hideAll(); setScreenHud(true);
       SC.game.endIntro();
       SC.audio.music(true, true);
