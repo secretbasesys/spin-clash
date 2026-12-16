@@ -1957,7 +1957,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     }
     if (b.mode === 'slam') {
       /* 크러셔 벽 충격파 예고 — 링이 닫힌다 */
-      const p = 1 - clamp(b.telT / 0.5, 0, 1);
+      const p = 1 - clamp(b.telT / 0.62, 0, 1);
       c.save();
       c.beginPath(); c.arc(wx(b.x), wy(b.y), (b.r * 1.1 + p * 230) * s, 0, TAU);
       c.strokeStyle = 'rgba(255,120,50,' + (0.22 + 0.55 * p) + ')'; c.lineWidth = 3 + 4 * p; c.stroke();
@@ -3292,7 +3292,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     const kit = b.kit;
     if (kit === 'crusher') {
       /* 벽에 박히면 짧게 움츠린 뒤 원형 충격파 — 링이 닫히기 전에 빠져나가야 한다 */
-      b.mode = 'slam'; b.modeT = 0.5; b.telT = 0.5; b.stag = 0;
+      b.mode = 'slam'; b.modeT = 0.62; b.telT = 0.62; b.stag = 0;
       ring(b.x, b.y, b.r * 0.9, b.r * 1.5, '#ffb347', 0.3, 3);
       SC.audio.warn();
       return true;
