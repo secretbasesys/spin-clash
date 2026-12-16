@@ -167,7 +167,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .t-veil{position:absolute;inset:0;background:
   radial-gradient(90% 60% at 50% 34%,rgba(4,6,9,.10),rgba(4,6,9,.72) 62%,rgba(4,6,9,.95) 100%),
   linear-gradient(180deg,rgba(4,6,9,.72) 0%,rgba(4,6,9,.18) 30%,rgba(4,6,9,.86) 74%,#04060a 100%)}
-.t-wrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;justify-content:center;padding-bottom:76px;
+.t-wrap{position:relative;z-index:2;display:flex;flex-direction:column;height:100%;justify-content:center;padding-bottom:12px;
   padding:calc(18px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));
   align-items:center;width:100%;max-width:620px;margin:0 auto}
 .brand{text-align:center}
@@ -203,14 +203,15 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
 .strip .st.clr::after{content:'★';position:absolute;right:3px;top:2px;font-size:9px;color:#ffd45e}
 .strip .st.cur{border-color:#ffd45e;box-shadow:0 0 0 1px rgba(255,212,94,.4),0 0 14px rgba(255,170,40,.28)}
 
-.t-foot{position:absolute;left:18px;right:18px;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding-top:12px;width:auto}
+.t-tip{margin:11px 0 0;font-size:calc(var(--fs)*.76);color:#8493a0;text-align:center;letter-spacing:-.1px;line-height:1.5}
+.t-foot{display:flex;align-items:center;gap:8px;margin-top:14px;padding-top:0;width:100%}
 .chip{display:flex;align-items:center;gap:7px;padding:5px 9px 5px 5px;border:1px solid #38434b;border-radius:3px;
-  background:rgba(12,16,20,.8);min-width:0}
+  background:rgba(12,16,20,.8);min-width:0;max-width:58%;overflow:hidden}
 .chip img{width:30px;height:30px;border-radius:2px;object-fit:cover;background:#0a0e11}
 .chip span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
 .chip b{font-family:'BHS',sans-serif;font-weight:400;font-size:calc(var(--fs)*.8);color:#e6eef4;white-space:nowrap}
 .chip i{font-style:normal;font-size:calc(var(--fs)*.66);color:#8b98a3}
-.record{margin-left:auto;font-family:'Oswald',sans-serif;font-size:calc(var(--fs)*.7);letter-spacing:.05em;color:#93a1ac;text-align:right}
+.record{margin-left:auto;flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:'Oswald',sans-serif;font-size:calc(var(--fs)*.7);letter-spacing:.05em;color:#93a1ac;text-align:right}
 .sound-mini{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));width:34px;height:34px;border-radius:3px;
   border:1px solid #39434b;background:rgba(10,14,18,.7);color:#8b98a3;font-size:13px}
 .sound-mini.muted{color:#5a666f;text-decoration:line-through}
@@ -351,7 +352,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
   .tagline{width:100%;margin-top:4px;font-size:11px}
   .menu{width:46%;margin-top:10px;order:2}
   .strip{width:46%;margin-top:10px;order:3}
-  .t-foot{width:100%;margin-top:8px;padding-top:6px;order:4}
+  .t-foot{width:100%;margin-top:8px;padding-top:0;order:4}
   .btn-main{min-height:48px}
   .btn-main-k{font-size:22px}.btn-main-s{font-size:10px}
   .menu-row .btn{min-height:42px}
@@ -464,6 +465,7 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
       </div>
 
       <div class="strip" id="stageStrip"></div>
+      <p class="t-tip">끌어서 이동 · 톡 치면 대시 · 링 밖으로 밀면 K.O.</p>
 
       <div class="t-foot">
         <button type="button" class="chip" id="btnBody">
@@ -3439,10 +3441,10 @@ button{font-family:inherit;color:inherit;border:0;background:none;cursor:pointer
     const b = SC.BODIES.find((x) => x.id === s.body) || SC.BODIES[0];
     $('titleBodyImg').src = imgSrc(b.img);
     $('titleBodyName').textContent = b.name;
-    $('titleBodySpec').textContent = b.role + ' · ' + b.desc.split('.')[0];
+    $('titleBodySpec').textContent = b.role;
     $('bestLine').textContent = s.stats.bestStage > 0
-      ? ('최고 스테이지 ' + s.stats.bestStage + ' · 최고 웨이브 ' + s.stats.bestWave)
-      : '최고 기록 없음';
+      ? ('최고 ' + s.stats.bestStage + '-' + s.stats.bestWave)
+      : '기록 없음';
     $('codexSub').textContent = '업적 ' + s.ach.length + '/' + SC.ACHIEVEMENTS.length;
     /* 스테이지 스트립 */
     const clr = s.stats.bestStage | 0;
